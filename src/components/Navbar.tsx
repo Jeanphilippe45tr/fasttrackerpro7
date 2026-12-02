@@ -37,7 +37,7 @@ const Navbar: React.FC = () => {
             <span className="font-bold text-lg text-foreground">Euro<span className="text-secondary">Transit</span></span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden 2xl:flex items-center gap-1">
             {navLinks.map(link => (
               <Link
                 key={link.path}
@@ -51,7 +51,7 @@ const Navbar: React.FC = () => {
             ))}
           </div>
 
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden 2xl:flex items-center gap-2">
             <LanguageSwitcher />
             {user ? (
               <>
@@ -71,16 +71,16 @@ const Navbar: React.FC = () => {
             )}
           </div>
 
-          <div className="md:hidden flex items-center gap-1">
+          <div className="2xl:hidden flex items-center gap-1">
             <LanguageSwitcher />
-            <button className="p-2" onClick={() => setMobileOpen(!mobileOpen)}>
+            <Button variant="ghost" size="icon" aria-label={t('footer.quickLinks')} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+            </Button>
           </div>
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden py-4 border-t border-border space-y-1">
+          <div className="2xl:hidden py-4 border-t border-border space-y-1">
             {navLinks.map(link => (
               <Link
                 key={link.path}
@@ -97,7 +97,7 @@ const Navbar: React.FC = () => {
               {user ? (
                 <>
                   <Link to={dashPath} onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm font-medium text-muted-foreground">{t('nav.dashboard')}</Link>
-                  <button onClick={() => { logout(); setMobileOpen(false); }} className="block px-3 py-2 text-sm font-medium text-muted-foreground">{t('nav.logout')}</button>
+                  <Button variant="ghost" onClick={() => { logout(); setMobileOpen(false); }} className="text-muted-foreground">{t('nav.logout')}</Button>
                 </>
               ) : (
                 <Link to="/login" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm font-medium text-muted-foreground">{t('nav.adminLogin')}</Link>

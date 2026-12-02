@@ -132,7 +132,7 @@ const SuperAdminDashboard: React.FC = () => {
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right space-x-1 whitespace-nowrap">
-                        <Button size="sm" variant="ghost" onClick={() => showClients(a)} title="View clients">
+                        <Button size="sm" variant="ghost" onClick={() => showClients(a)} title={t('sa.clientsTitle')}>
                           <Eye className="w-4 h-4" />
                         </Button>
                         <Button size="sm" variant="outline" onClick={() => toggleActive(a)}>
@@ -144,7 +144,7 @@ const SuperAdminDashboard: React.FC = () => {
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Delete {a.name}?</AlertDialogTitle>
+                              <AlertDialogTitle>{t('common.delete')} {a.name}?</AlertDialogTitle>
                               <AlertDialogDescription>{t('sa.deleteDesc')}</AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>

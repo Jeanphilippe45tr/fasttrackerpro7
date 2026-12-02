@@ -42,11 +42,11 @@ const ShipmentExtraFields: React.FC<Props> = ({ values, onChange }) => {
       <div>
         <h3 className="font-semibold mb-3 text-secondary">{t('sx.packageTitle')}</h3>
         <div className="grid sm:grid-cols-2 gap-4">
-          <F k="package_weight" {...p} ph="e.g. 12 kg" />
-          <F k="package_dimensions" {...p} ph="e.g. 40 × 30 × 20 cm" />
-          <F k="package_type" {...p} ph="e.g. Box, Pallet, Envelope" />
-          <F k="package_quantity" {...p} ph="e.g. 2" />
-          <F k="declared_value" {...p} ph="e.g. 250 €" />
+          <F k="package_weight" {...p} ph="12 kg" />
+          <F k="package_dimensions" {...p} ph="40 × 30 × 20 cm" />
+          <F k="package_type" {...p} />
+          <F k="package_quantity" {...p} ph="2" />
+          <F k="declared_value" {...p} ph="250 €" />
           <F k="package_contents" {...p} />
           <F k="special_instructions" {...p} area />
         </div>
